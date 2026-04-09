@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scholarsum"
+version = "0.1.0"
+description = "ScholarSum: student-teacher scientific summarization with minimal in-house KG reasoning."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "openai>=1.30.0",
+  "tiktoken>=0.7.0",
+  "networkx>=3.0",
+  "graspologic>=3.4.0",
+  "tenacity>=8.2.0",
+  "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+eval = [
+  "datasets>=2.19.0",
+  "rouge>=1.0.1",
+  "nltk>=3.8.1",
+  "bert-score>=0.3.13",
+]
+
+[project.scripts]
+scholarsum = "scholarsum.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["scholarsum*"]
