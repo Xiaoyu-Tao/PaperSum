@@ -76,37 +76,37 @@ class ModelSettings:
     @classmethod
     def from_env(cls) -> "ModelSettings":
         _load_dotenv()
-        api_key = _first_env("SCHOLARSUM_API_KEY", "GRAPHRAG_API_KEY", "OPENAI_API_KEY")
+        api_key = _first_env("PAPERSUM_API_KEY", "GRAPHRAG_API_KEY", "OPENAI_API_KEY")
         if not api_key:
             raise ValueError(
-                "Missing API key. Set SCHOLARSUM_API_KEY, GRAPHRAG_API_KEY, or OPENAI_API_KEY."
+                "Missing API key. Set PAPERSUM_API_KEY, GRAPHRAG_API_KEY, or OPENAI_API_KEY."
             )
 
-        student_model = _first_env("SCHOLARSUM_STUDENT_MODEL", "GRAPHRAG_MODEL", "OPENAI_MODEL", default="gpt-4o-mini")
-        teacher_model = _first_env("SCHOLARSUM_TEACHER_MODEL", default=student_model)
-        graph_model = _first_env("SCHOLARSUM_GRAPH_MODEL", "GRAPHRAG_MODEL", default=student_model)
+        student_model = _first_env("PAPERSUM_STUDENT_MODEL", "GRAPHRAG_MODEL", "OPENAI_MODEL", default="gpt-4o-mini")
+        teacher_model = _first_env("PAPERSUM_TEACHER_MODEL", default=student_model)
+        graph_model = _first_env("PAPERSUM_GRAPH_MODEL", "GRAPHRAG_MODEL", default=student_model)
 
         return cls(
             api_key=api_key,
-            base_url=_first_env("SCHOLARSUM_BASE_URL", "GRAPHRAG_BASE_URL", "OPENAI_BASE_URL"),
+            base_url=_first_env("PAPERSUM_BASE_URL", "GRAPHRAG_BASE_URL", "OPENAI_BASE_URL"),
             student_model=student_model or "gpt-4o-mini",
             teacher_model=teacher_model or student_model or "gpt-4o-mini",
             graph_model=graph_model or student_model or "gpt-4o-mini",
             embedding_model=_first_env(
-                "SCHOLARSUM_EMBEDDING_MODEL",
+                "PAPERSUM_EMBEDDING_MODEL",
                 "GRAPHRAG_EMBEDDING_MODEL",
                 "OPENAI_EMBEDDING_MODEL",
                 default="text-embedding-3-small",
             )
             or "text-embedding-3-small",
-            temperature=float(_first_env("SCHOLARSUM_TEMPERATURE", default="0.8") or "0.8"),
-            max_tokens=int(_first_env("SCHOLARSUM_MAX_TOKENS", default="2048") or "2048"),
-            embedding_dim=int(_first_env("SCHOLARSUM_EMBEDDING_DIM", default="1536") or "1536"),
+            temperature=float(_first_env("PAPERSUM_TEMPERATURE", default="0.8") or "0.8"),
+            max_tokens=int(_first_env("PAPERSUM_MAX_TOKENS", default="2048") or "2048"),
+            embedding_dim=int(_first_env("PAPERSUM_EMBEDDING_DIM", default="1536") or "1536"),
             embedding_max_tokens=int(
-                _first_env("SCHOLARSUM_EMBEDDING_MAX_TOKENS", default="8192") or "8192"
+                _first_env("PAPERSUM_EMBEDDING_MAX_TOKENS", default="8192") or "8192"
             ),
             tiktoken_model_name=_first_env(
-                "SCHOLARSUM_TIKTOKEN_MODEL",
+                "PAPERSUM_TIKTOKEN_MODEL",
                 default=student_model or "gpt-4o-mini",
             )
             or "gpt-4o-mini",
@@ -114,7 +114,7 @@ class ModelSettings:
 
 
 @dataclass(slots=True)
-class ScholarSumSettings:
+class PaperSumSettings:
     model: ModelSettings
     working_dir: Path = field(default_factory=lambda: Path("workdir"))
     max_iterations: int = 5
@@ -146,39 +146,39 @@ class ScholarSumSettings:
             raise ValueError("reference_index_batch_size must be a positive integer.")
 
     @classmethod
-    def from_env(cls, working_dir: str | Path | None = None) -> "ScholarSumSettings":
+    def from_env(cls, working_dir: str | Path | None = None) -> "PaperSumSettings":
         _load_dotenv()
         return cls(
             model=ModelSettings.from_env(),
-            working_dir=Path(working_dir or _first_env("SCHOLARSUM_WORKDIR", default="workdir") or "workdir"),
-            max_iterations=int(_first_env("SCHOLARSUM_MAX_ITERATIONS", default="5") or "5"),
+            working_dir=Path(working_dir or _first_env("PAPERSUM_WORKDIR", default="workdir") or "workdir"),
+            max_iterations=int(_first_env("PAPERSUM_MAX_ITERATIONS", default="5") or "5"),
             major_revision_threshold=float(
-                _first_env("SCHOLARSUM_MAJOR_THRESHOLD", default="0.60") or "0.60"
+                _first_env("PAPERSUM_MAJOR_THRESHOLD", default="0.60") or "0.60"
             ),
             minor_revision_threshold=float(
-                _first_env("SCHOLARSUM_MINOR_THRESHOLD", default="0.85") or "0.85"
+                _first_env("PAPERSUM_MINOR_THRESHOLD", default="0.85") or "0.85"
             ),
             moderate_revision_rounds=int(
-                _first_env("SCHOLARSUM_MODERATE_ROUNDS", default="2") or "2"
+                _first_env("PAPERSUM_MODERATE_ROUNDS", default="2") or "2"
             ),
-            reference_top_k=int(_first_env("SCHOLARSUM_REFERENCE_TOP_K", default="5") or "5"),
+            reference_top_k=int(_first_env("PAPERSUM_REFERENCE_TOP_K", default="5") or "5"),
             reference_sample_ratio=float(
-                _first_env("SCHOLARSUM_REFERENCE_SAMPLE_RATIO", default="1.0") or "1.0"
+                _first_env("PAPERSUM_REFERENCE_SAMPLE_RATIO", default="1.0") or "1.0"
             ),
             reference_sample_seed=int(
-                _first_env("SCHOLARSUM_REFERENCE_SAMPLE_SEED", default="42") or "42"
+                _first_env("PAPERSUM_REFERENCE_SAMPLE_SEED", default="42") or "42"
             ),
-            keyword_strategy=_first_env("SCHOLARSUM_KEYWORD_STRATEGY", default="query3") or "query3",
+            keyword_strategy=_first_env("PAPERSUM_KEYWORD_STRATEGY", default="query3") or "query3",
             response_type=_first_env(
-                "SCHOLARSUM_RESPONSE_TYPE",
+                "PAPERSUM_RESPONSE_TYPE",
                 default="single-paragraph scientific abstract in 180-220 words",
             )
             or "single-paragraph scientific abstract in 180-220 words",
-            entity_top_k=int(_first_env("SCHOLARSUM_ENTITY_TOP_K", default="20") or "20"),
-            community_level=int(_first_env("SCHOLARSUM_COMMUNITY_LEVEL", default="2") or "2"),
+            entity_top_k=int(_first_env("PAPERSUM_ENTITY_TOP_K", default="20") or "20"),
+            community_level=int(_first_env("PAPERSUM_COMMUNITY_LEVEL", default="2") or "2"),
             reference_index_batch_size=int(
-                _first_env("SCHOLARSUM_REFERENCE_INDEX_BATCH_SIZE", default="64") or "64"
+                _first_env("PAPERSUM_REFERENCE_INDEX_BATCH_SIZE", default="64") or "64"
             ),
-            enable_llm_cache=(_first_env("SCHOLARSUM_ENABLE_LLM_CACHE", default="true") or "true").lower()
+            enable_llm_cache=(_first_env("PAPERSUM_ENABLE_LLM_CACHE", default="true") or "true").lower()
             in {"1", "true", "yes"},
         )

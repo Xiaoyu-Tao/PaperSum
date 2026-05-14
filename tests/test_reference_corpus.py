@@ -1,4 +1,4 @@
-from scholarsum.reference_corpus import (
+from papersum.reference_corpus import (
     ReferenceCorpusRecord,
     normalize_reference_text,
     split_indices,

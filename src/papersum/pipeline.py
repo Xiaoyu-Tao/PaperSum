@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .config import ScholarSumSettings
+from .config import PaperSumSettings
 from .kg_adapter import KGReasoningAdapter
 from .llm import OpenAICompatClient
 from .reference_retrieval import ReferenceRetriever
@@ -12,7 +12,7 @@ from .teacher import TeacherModule
 
 
 @dataclass(slots=True)
-class ScholarSumResult:
+class PaperSumResult:
     summary: str
     accepted: bool
     iterations: int
@@ -23,8 +23,8 @@ class ScholarSumResult:
     student_history: list[str] = field(default_factory=list)
 
 
-class ScholarSumPipeline:
-    def __init__(self, settings: ScholarSumSettings) -> None:
+class PaperSumPipeline:
+    def __init__(self, settings: PaperSumSettings) -> None:
         self.settings = settings
         self.llm_client = OpenAICompatClient(settings.model)
         self.reference_retriever = ReferenceRetriever(
@@ -37,8 +37,8 @@ class ScholarSumPipeline:
         self.teacher = TeacherModule(self.llm_client, settings, self.reference_retriever)
 
     @classmethod
-    def from_env(cls, working_dir: str | Path | None = None) -> "ScholarSumPipeline":
-        return cls(ScholarSumSettings.from_env(working_dir=working_dir))
+    def from_env(cls, working_dir: str | Path | None = None) -> "PaperSumPipeline":
+        return cls(PaperSumSettings.from_env(working_dir=working_dir))
 
     def summarize(
         self,
@@ -48,7 +48,7 @@ class ScholarSumPipeline:
         title: str = "",
         reference_corpus_path: str | Path | None = None,
         reference_index_dir: str | Path | None = None,
-    ) -> ScholarSumResult:
+    ) -> PaperSumResult:
         self.student.build_index(document)
 
         feedback: str | None = None
@@ -85,7 +85,7 @@ class ScholarSumPipeline:
             feedback_history.append(teacher_decision.feedback)
 
             if teacher_decision.final_summary:
-                return ScholarSumResult(
+                return PaperSumResult(
                     summary=teacher_decision.final_summary,
                     accepted=True,
                     iterations=iteration,
@@ -99,7 +99,7 @@ class ScholarSumPipeline:
             feedback = teacher_decision.feedback
             seed_summary = teacher_decision.candidate_summary
 
-        return ScholarSumResult(
+        return PaperSumResult(
             summary=latest_summary,
             accepted=False,
             iterations=self.settings.max_iterations,

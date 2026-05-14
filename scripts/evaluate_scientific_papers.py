@@ -4,13 +4,13 @@ import argparse
 import json
 from pathlib import Path
 
-from scholarsum.config import ScholarSumSettings
-from scholarsum.pipeline import ScholarSumPipeline
-from scholarsum.reference_corpus import ReferenceCorpusRecord, split_indices, write_reference_records
+from papersum.config import PaperSumSettings
+from papersum.pipeline import PaperSumPipeline
+from papersum.reference_corpus import ReferenceCorpusRecord, split_indices, write_reference_records
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Evaluate ScholarSum on the Hugging Face scientific_papers dataset.")
+    parser = argparse.ArgumentParser(description="Evaluate PaperSum on the Hugging Face scientific_papers dataset.")
     parser.add_argument("--subset", choices=["arxiv", "pubmed"], required=True)
     parser.add_argument("--split", default="test")
     parser.add_argument("--limit", type=int, default=10)
@@ -145,12 +145,12 @@ def main() -> None:
             break
 
         working_dir = Path(args.workdir_root) / f"{args.subset}_{index:05d}"
-        settings = ScholarSumSettings.from_env(working_dir=working_dir)
+        settings = PaperSumSettings.from_env(working_dir=working_dir)
         settings.keyword_strategy = args.keyword_strategy
         settings.reference_sample_ratio = 1.0 if auto_reference_split or reference_index_dir else args.reference_split_ratio
         settings.reference_sample_seed = args.reference_split_seed
 
-        pipeline = ScholarSumPipeline(settings)
+        pipeline = PaperSumPipeline(settings)
         paper_id = _sample_paper_id(sample, index)
         title = sample.get("title", "")
         article = sample["article"]

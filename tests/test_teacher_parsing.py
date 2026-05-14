@@ -1,4 +1,4 @@
-from scholarsum.teacher import extract_improvement_suggestions, parse_precision_score
+from papersum.teacher import extract_improvement_suggestions, parse_precision_score
 
 
 def test_parse_precision_score() -> None:

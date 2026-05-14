@@ -2,7 +2,7 @@ import json
 
 import numpy as np
 
-from scholarsum.reference_retrieval import ReferenceRetriever
+from papersum.reference_retrieval import ReferenceRetriever
 
 
 def test_format_for_prompt_handles_empty() -> None:

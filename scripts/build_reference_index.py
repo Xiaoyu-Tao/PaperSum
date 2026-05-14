@@ -2,13 +2,13 @@ from __future__ import annotations
 
 import argparse
 
-from scholarsum.config import ScholarSumSettings
-from scholarsum.llm import OpenAICompatClient
-from scholarsum.reference_retrieval import ReferenceRetriever
+from papersum.config import PaperSumSettings
+from papersum.llm import OpenAICompatClient
+from papersum.reference_retrieval import ReferenceRetriever
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Build a persistent Teacher reference index for ScholarSum.")
+    parser = argparse.ArgumentParser(description="Build a persistent Teacher reference index for PaperSum.")
     parser.add_argument("--reference-corpus", required=True, help="Path to a JSON or JSONL reference corpus.")
     parser.add_argument(
         "--index-dir",
@@ -22,14 +22,14 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--sample-seed", type=int, default=42, help="Random seed used with --sample-ratio.")
     parser.add_argument("--force", action="store_true", help="Rebuild the index even if it already exists.")
-    parser.add_argument("--working-dir", default="workdir", help="Working directory used to load ScholarSum settings.")
+    parser.add_argument("--working-dir", default="workdir", help="Working directory used to load PaperSum settings.")
     return parser
 
 
 def main() -> None:
     args = build_parser().parse_args()
 
-    settings = ScholarSumSettings.from_env(working_dir=args.working_dir)
+    settings = PaperSumSettings.from_env(working_dir=args.working_dir)
     llm_client = OpenAICompatClient(settings.model)
     retriever = ReferenceRetriever(
         llm_client,

@@ -4,7 +4,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .config import ScholarSumSettings
+from .config import PaperSumSettings
 from .llm import OpenAICompatClient
 from .prompts import (
     MINOR_REVISION_TEMPLATE,
@@ -60,7 +60,7 @@ class TeacherModule:
     def __init__(
         self,
         llm_client: OpenAICompatClient,
-        settings: ScholarSumSettings,
+        settings: PaperSumSettings,
         reference_retriever: ReferenceRetriever | None = None,
     ) -> None:
         self.llm_client = llm_client

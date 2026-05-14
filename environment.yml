@@ -1,4 +1,4 @@
-name: scholarsum
+name: papersum
 channels:
   - conda-forge
 dependencies:

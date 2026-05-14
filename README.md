@@ -6,7 +6,7 @@ PaperSum is a student-teacher framework for scientific paper summarization. The 
 
 ```bash
 conda env create -f environment.yml
-conda activate PaperSum
+conda activate papersum
 pip install -e .
 ```
 
@@ -37,7 +37,7 @@ python scripts/build_reference_index.py \
 Prepare the source paper as a text file and run:
 
 ```bash
-python scripts/run_PaperSum.py \
+python scripts/run_papersum.py \
   --input-file path/to/paper.txt \
   --output-file outputs/summary.txt \
   --working-dir outputs/workdir \
@@ -51,7 +51,7 @@ If you do not already have an index, you can pass `--reference-corpus` instead. 
 You can also ask the single-paper pipeline to sample only part of the reference corpus before indexing:
 
 ```bash
-python scripts/run_PaperSum.py \
+python scripts/run_papersum.py \
   --input-file path/to/paper.txt \
   --output-file outputs/summary.txt \
   --paper-id paper-001 \

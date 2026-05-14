@@ -1,4 +1,4 @@
-from scholarsum.cli import main
+from papersum.cli import main
 
 
 if __name__ == "__main__":

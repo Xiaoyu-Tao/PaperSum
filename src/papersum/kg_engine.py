@@ -12,7 +12,7 @@ import networkx as nx
 import numpy as np
 import tiktoken
 
-from .config import ScholarSumSettings
+from .config import PaperSumSettings
 from .llm import OpenAICompatClient
 
 
@@ -176,7 +176,7 @@ class KGCommunity:
 
 
 class LightweightKGEngine:
-    def __init__(self, settings: ScholarSumSettings, llm_client: OpenAICompatClient) -> None:
+    def __init__(self, settings: PaperSumSettings, llm_client: OpenAICompatClient) -> None:
         self.settings = settings
         self.llm_client = llm_client
         self.working_dir = Path(settings.working_dir)

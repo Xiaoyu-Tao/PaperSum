@@ -1,12 +1,12 @@
 from __future__ import annotations
 
-from .config import ScholarSumSettings
+from .config import PaperSumSettings
 from .kg_engine import LightweightKGEngine
 from .llm import OpenAICompatClient
 
 
 class KGReasoningAdapter:
-    def __init__(self, settings: ScholarSumSettings, llm_client: OpenAICompatClient) -> None:
+    def __init__(self, settings: PaperSumSettings, llm_client: OpenAICompatClient) -> None:
         self.settings = settings
         self.llm_client = llm_client
         self._engine = LightweightKGEngine(settings, llm_client)

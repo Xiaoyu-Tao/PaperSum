@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .config import KEYWORD_QUERY_PRESETS, ScholarSumSettings
+from .config import KEYWORD_QUERY_PRESETS, PaperSumSettings
 from .kg_adapter import KGReasoningAdapter
 from .llm import OpenAICompatClient
 from .prompts import GLOBAL_DRAFT_QUERY, build_grounding_query, build_keyword_prompt
@@ -35,7 +35,7 @@ class StudentModule:
         self,
         graph_adapter: KGReasoningAdapter,
         llm_client: OpenAICompatClient,
-        settings: ScholarSumSettings,
+        settings: PaperSumSettings,
     ) -> None:
         self.graph_adapter = graph_adapter
         self.llm_client = llm_client

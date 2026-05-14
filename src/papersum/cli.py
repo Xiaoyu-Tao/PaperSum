@@ -5,12 +5,12 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
-from .config import ScholarSumSettings
-from .pipeline import ScholarSumPipeline
+from .config import PaperSumSettings
+from .pipeline import PaperSumPipeline
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Run the ScholarSum open-source pipeline.")
+    parser = argparse.ArgumentParser(description="Run the PaperSum open-source pipeline.")
     parser.add_argument("--input-file", required=True, help="Path to the source paper text file.")
     parser.add_argument("--output-file", help="Optional path to write the final summary.")
     parser.add_argument("--metadata-file", help="Optional path to write run metadata as JSON.")
@@ -47,7 +47,7 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> None:
     args = build_parser().parse_args()
 
-    settings = ScholarSumSettings.from_env(working_dir=args.working_dir)
+    settings = PaperSumSettings.from_env(working_dir=args.working_dir)
     settings.keyword_strategy = args.keyword_strategy
     settings.max_iterations = args.max_iterations
     settings.major_revision_threshold = args.major_threshold
@@ -56,7 +56,7 @@ def main() -> None:
     settings.reference_sample_seed = args.reference_split_seed
 
     document = Path(args.input_file).read_text(encoding="utf-8")
-    pipeline = ScholarSumPipeline(settings)
+    pipeline = PaperSumPipeline(settings)
     result = pipeline.summarize(
         document,
         paper_id=args.paper_id,
