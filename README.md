@@ -1,12 +1,12 @@
-# ScholarSum
+# PaperSum
 
-ScholarSum is a student-teacher framework for scientific paper summarization. The release in this repository includes the ScholarSum pipeline, a minimal in-house knowledge-graph reasoning module for Student-side grounding, and an optional Teacher-side reference retrieval stage based on a persistent embedding index built from paper titles and abstracts.
+PaperSum is a student-teacher framework for scientific paper summarization. The release in this repository includes the PaperSum pipeline, a minimal in-house knowledge-graph reasoning module for Student-side grounding, and an optional Teacher-side reference retrieval stage based on a persistent embedding index built from paper titles and abstracts.
 
 ## Setup
 
 ```bash
 conda env create -f environment.yml
-conda activate scholarsum
+conda activate PaperSum
 pip install -e .
 ```
 
@@ -30,14 +30,14 @@ python scripts/build_reference_index.py \
   --sample-seed 42
 ```
 
-`--sample-ratio` is optional. When it is smaller than `1.0`, ScholarSum samples that fraction of the corpus before building the index.
+`--sample-ratio` is optional. When it is smaller than `1.0`, PaperSum samples that fraction of the corpus before building the index.
 
-## Run ScholarSum
+## Run PaperSum
 
 Prepare the source paper as a text file and run:
 
 ```bash
-python scripts/run_scholarsum.py \
+python scripts/run_PaperSum.py \
   --input-file path/to/paper.txt \
   --output-file outputs/summary.txt \
   --working-dir outputs/workdir \
@@ -46,12 +46,12 @@ python scripts/run_scholarsum.py \
   --reference-index-dir outputs/reference_index
 ```
 
-If you do not already have an index, you can pass `--reference-corpus` instead. ScholarSum will build or reuse an index automatically, and it will exclude the current paper by `paper_id` and `title` during retrieval when those fields are available.
+If you do not already have an index, you can pass `--reference-corpus` instead. PaperSum will build or reuse an index automatically, and it will exclude the current paper by `paper_id` and `title` during retrieval when those fields are available.
 
 You can also ask the single-paper pipeline to sample only part of the reference corpus before indexing:
 
 ```bash
-python scripts/run_scholarsum.py \
+python scripts/run_PaperSum.py \
   --input-file path/to/paper.txt \
   --output-file outputs/summary.txt \
   --paper-id paper-001 \
